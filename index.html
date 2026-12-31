@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111a1d" />
+    <title>Last Light — Santorini</title>
+  </head>
+  <body>
+    <canvas id="world" aria-label="3D zombie survival arena"></canvas>
+    <div id="vignette"></div>
+    <main id="menu" class="screen">
+      <header class="masthead"><a class="brand" href="./"><span class="brand-icon">◈</span> AFTERWORLD <span class="studio">PLAYABLE PROTOTYPE / 001</span></a><span class="build-label"><i></i> LOCAL CO-OP BUILD</span></header>
+      <section class="hero">
+        <div class="eyebrow"><span></span> THE AEGEAN QUARANTINE</div>
+        <h1>LAST<br /><span>LIGHT</span><em>S A N T O R I N I</em></h1>
+        <p class="intro">Paradise didn’t survive.<br />Maybe you will.</p>
+        <p class="description">Up to four survivors. An island overrun.<br />Hold the square until the last light fades.</p>
+        <div class="menu-actions">
+          <button id="deploy" class="primary">DEPLOY TO THE ISLAND <span>↗</span></button>
+          <button id="settings-open" class="secondary"><span>⚙</span> SETTINGS</button>
+        </div>
+        <div class="squad-select"><span>YOUR SQUAD</span><label><input type="radio" name="squad" value="1" /> SOLO</label><label><input type="radio" name="squad" value="2" checked /> 2 PLAYERS</label><label><input type="radio" name="squad" value="3" /> 3 PLAYERS</label><label><input type="radio" name="squad" value="4" /> 4 PLAYERS</label></div>
+      </section>
+      <aside class="location-card"><span class="small-caps">36°27′ N &nbsp; 25°22′ E</span><h2>A beautiful place<br />to make a last stand.</h2><div class="card-rule"></div><div class="location-meta"><span>LOCATION <b>OIA, SANTORINI</b></span><span>STATUS <b class="orange">QUARANTINED</b></span></div></aside>
+      <footer class="menu-footer"><span><i></i> SMALL MAP. ENDLESS WAVES.</span><span>FIRST-PERSON SURVIVAL <b> / </b> LOCAL SPLIT-SCREEN</span><button id="controls-open">HOW TO PLAY <span>↗</span></button></footer>
+    </main>
+    <section id="hud" hidden>
+      <div id="wave-banner"><span>AEGEAN QUARANTINE</span><strong>WAVE <b id="wave-number">01</b></strong><small id="wave-state">Preparing deployment</small></div>
+      <div id="player-huds"></div>
+      <div class="game-hint">ESC · PAUSE / SETTINGS</div>
+    </section>
+    <section id="pause" class="overlay" hidden><div class="panel"><div class="eyebrow">TAKE A BREATH</div><h2>Still breathing.</h2><p>The island can wait. Game is paused.</p><button id="resume" class="primary">BACK TO THE FIGHT <span>↗</span></button><button id="pause-settings" class="secondary"><span>⚙</span> SETTINGS</button><button id="quit" class="text-button">RETURN TO MENU</button></div></section>
+    <section id="gameover" class="overlay" hidden><div class="panel"><div class="eyebrow">SIGNAL LOST</div><h2>The light went out.</h2><p id="results"></p><button id="retry" class="primary">ONE MORE STAND <span>↗</span></button><button id="over-menu" class="secondary">RETURN TO MENU</button></div></section>
+    <dialog id="settings" aria-labelledby="settings-title">
+      <form method="dialog">
+        <header class="settings-head">
+          <div class="dialog-top"><h2 id="settings-title">Settings</h2><button class="close" aria-label="Close settings">×</button></div>
+          <div class="tabs" role="tablist" aria-label="Settings sections">
+            <button type="button" role="tab" id="tab-graphics" aria-controls="panel-graphics">GRAPHICS</button>
+            <button type="button" role="tab" id="tab-sound" aria-controls="panel-sound">SOUND</button>
+            <button type="button" role="tab" id="tab-controls" aria-controls="panel-controls">CONTROLS</button>
+            <button type="button" role="tab" id="tab-game" aria-controls="panel-game">GAME</button>
+          </div>
+        </header>
+        <div class="settings-body">
+          <section id="panel-graphics" role="tabpanel" aria-labelledby="tab-graphics">
+            <label>QUALITY PRESET<select id="quality"><option value="low">Low &mdash; performance</option><option value="medium">Medium &mdash; balanced</option><option value="high">High &mdash; cinematic</option><option value="ultra">Ultra &mdash; maximum</option><option value="custom">Custom</option></select></label>
+            <label>RENDER SCALE <output id="scale-value">100%</output><input id="render-scale" type="range" min="0.5" max="1.5" step="0.1" value="1" /></label>
+            <div class="gfx-grid">
+              <label>ANTI-ALIASING<select id="gfx-aa"><option value="off">None</option><option value="msaa">MSAA 4&times;</option></select></label>
+              <label>TEXTURE FILTERING<select id="gfx-texture"><option value="bilinear">Bilinear</option><option value="trilinear">Trilinear</option><option value="aniso4">Anisotropic 4&times;</option><option value="aniso8">Anisotropic 8&times;</option><option value="aniso16">Anisotropic 16&times;</option></select></label>
+              <label>AMBIENT OCCLUSION QUALITY<select id="gfx-ao"><option value="off">Disabled</option><option value="low">Low</option><option value="high">High</option></select></label>
+              <label>VOLUMETRIC LIGHTING<select id="gfx-volumetric"><option value="off">Disabled</option><option value="on">Enabled</option></select></label>
+              <label>MOON SHADOW COVERAGE<select id="gfx-shadow-coverage"><option value="low">Low</option><option value="high">High</option></select></label>
+              <label>MOON SHADOW DETAIL<select id="gfx-shadow-detail"><option value="off">Disabled</option><option value="low">Low</option><option value="high">High</option><option value="ultra">Ultra</option></select></label>
+              <label>MAP DETAIL<select id="gfx-map-detail"><option value="low">Low</option><option value="high">High</option></select></label>
+              <label>EFFECTS DETAIL<select id="gfx-effects"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+            </div>
+            <label class="check-label"><input id="postfx" type="checkbox" checked /> POST-PROCESSING (AO, BLOOM, LIGHT SHAFTS, GRADING)</label>
+            <p class="settings-note">Presets fill in the options; changing any of them switches to Custom. Heaviest on the GPU: moon shadow detail, ambient occlusion, volumetric lighting and render scale. Map detail hides small decor (vines, soot, spray marks). Effects detail controls smoke, fire and ash.</p>
+          </section>
+          <section id="panel-sound" role="tabpanel" aria-labelledby="tab-sound">
+            <label class="check-label"><input id="sound" type="checkbox" checked /> SOUND ON</label>
+            <label>MASTER VOLUME <output id="volume-value"></output><input id="volume" type="range" min="0" max="1" step="0.05" /></label>
+            <label>WEAPONS, INFECTED &amp; EFFECTS <output id="volume-effects-value"></output><input id="volume-effects" type="range" min="0" max="1" step="0.05" /></label>
+            <label>WIND &amp; SEA <output id="volume-ambience-value"></output><input id="volume-ambience" type="range" min="0" max="1" step="0.05" /></label>
+            <p class="settings-note">Wind and sea play while this tab is open. Letting go of a slider fires a test shot.</p>
+          </section>
+          <section id="panel-controls" role="tabpanel" aria-labelledby="tab-controls">
+            <div class="player-switch" role="group" aria-label="Player">
+              <button type="button" data-player="0">PLAYER 1 <span>ECHO</span></button>
+              <button type="button" data-player="1">PLAYER 2 <span>EMBER</span></button>
+              <button type="button" data-player="2">PLAYER 3 <span>ONYX</span></button>
+              <button type="button" data-player="3">PLAYER 4 <span>IRIS</span></button>
+            </div>
+            <label>PLAYS WITH<select id="pad-device"></select></label>
+            <div id="pad-status" class="settings-note" role="status"></div>
+            <div id="key-options">
+              <h3>KEYBOARD</h3>
+              <label><span id="key-look-label"></span> <output id="key-look-value"></output><input id="key-look" type="range" min="0.3" max="2" step="0.1" /></label>
+              <p id="key-list" class="settings-note"></p>
+            </div>
+            <div id="pad-options">
+              <h3>CONTROLLER</h3>
+              <div class="gfx-grid">
+                <label>LOOK SPEED · LEFT / RIGHT <output id="pad-horizontal-value"></output><input id="pad-horizontal" type="range" min="0.3" max="3" step="0.1" /></label>
+                <label>LOOK SPEED · UP / DOWN <output id="pad-vertical-value"></output><input id="pad-vertical" type="range" min="0.3" max="3" step="0.1" /></label>
+                <label>LOOK SPEED WHILE AIMING <output id="pad-aim-value"></output><input id="pad-aim" type="range" min="0.2" max="1" step="0.05" /></label>
+                <label>STICK DEAD ZONE <output id="pad-deadzone-value"></output><input id="pad-deadzone" type="range" min="0.02" max="0.4" step="0.01" /></label>
+                <label>STICK RESPONSE<select id="pad-curve"><option value="linear">Linear &mdash; direct</option><option value="classic">Classic &mdash; balanced</option><option value="fine">Fine &mdash; precise centre</option></select></label>
+                <label>AIM ASSIST<select id="pad-assist"><option value="off">Off</option><option value="light">Light</option><option value="strong">Strong</option></select></label>
+                <label class="check-label"><input id="pad-invert" type="checkbox" /> INVERT LOOK UP / DOWN</label>
+                <label class="check-label"><input id="pad-rumble" type="checkbox" /> VIBRATION</label>
+              </div>
+              <h3>CONTROLLER BUTTONS</h3>
+              <p class="settings-note">Click an action, then press the button or push the stick you want for it. A button that was already in use swaps places. Each player keeps one layout per kind of controller.</p>
+              <div id="pad-bindings"></div>
+              <button type="button" id="pad-reset" class="secondary">RESET THIS CONTROLLER'S BUTTONS</button>
+            </div>
+            <h3>ALL PLAYERS</h3>
+            <label class="check-label"><input id="pad-gamecube" type="checkbox" /> GAMECUBE CONTROLLER ADAPTER (WUP-028)</label>
+            <p class="settings-note">While switched on, the game holds the adapter as long as this page is in front; Dolphin can use it again once the page is in the background or closed. Aim assist slows the look and drifts towards the infected near the crosshair. It never reacts to your partner.</p>
+          </section>
+          <section id="panel-game" role="tabpanel" aria-labelledby="tab-game">
+            <label>FIELD OF VIEW <output id="fov-value">80&deg;</output><input id="fov" type="range" min="65" max="110" step="5" value="80" /></label>
+            <label class="check-label"><input id="fullscreen" type="checkbox" checked /> FULLSCREEN IN GAME</label>
+            <p class="settings-note">In fullscreen, Chrome and Edge leave Ctrl+W and Ctrl+T to the game instead of closing or opening a tab.</p>
+          </section>
+        </div>
+        <footer class="settings-foot"><span id="settings-kept"></span><button class="primary">DONE <span>↗</span></button></footer>
+      </form>
+    </dialog>
+    <dialog id="controls"><form method="dialog"><div class="dialog-top"><span class="eyebrow">SURVIVOR FIELD GUIDE</span><button class="close" aria-label="Close controls">×</button></div><h2>Better together.</h2><p>Survive escalating zombie waves. Up to four players share the same screen, not the same supplies.</p><div class="control-grid"><div><h3>01 / KEYBOARD + MOUSE</h3><p>W A S D · Move<br />Mouse · Look / aim<br />Space · Jump<br />Left click · Fire / slash<br />Right click · Aim down sights / stab<br />R · Reload<br />1 / 2 / 3 · Handgun / rifle / knife<br />Shift · Sprint<br />E · Station / revive</p></div><div><h3>02 / CONTROLLER</h3><p>Left stick · Move<br />Right stick · Look<br />A · Jump<br />RT / LT · Fire / aim<br />X · Reload<br />Y · Switch weapon<br />LB · Station / revive<br />Left stick press · Sprint<br />For every player: Settings → Controls chooses who plays with what, remaps buttons, sets look speed and aim assist</p></div></div><p class="settings-note"><strong>No controller?</strong> Players 3 and 4 need one. Player 2 on the keyboard: arrows move, I/J/K/L look, N jumps, P fires, Right Shift aims, U reloads, O switches weapon, Enter uses stations/revives. Shared keyboards may limit simultaneous keys. Controller recommended. Click the game to capture the mouse; Esc pauses.</p><p class="settings-note"><strong>Air-strafing:</strong> build speed, jump, then release forward. Hold A while smoothly turning left, or D while turning right. Airborne momentum is preserved; ground friction slows you on landing. Tap jump again for each hop. The HUD shows speed and airborne status. CS2-inspired, not identical physics.</p><p class="settings-note">Green station: restore health. Amber station: refill both weapons. Free, with individual cooldowns. Hold interact near a downed teammate for 3 seconds. A new wave revives them if you survive.</p><p class="settings-note"><strong>Recoil:</strong> sustained fire climbs and then sways in the same pattern every time. Pull against it or fire short bursts. The lighter the weapon, the faster you run: knife, handgun, rifle.</p><p class="settings-note"><strong>Aim for a reason:</strong> head and body shots kill. Arm shots cost the infected that arm, leg shots bring it down to a crawl, but neither lowers its health.</p><p class="settings-note"><strong>Art credits:</strong> first-person arms, weapons and animations: <a href="https://sketchfab.com/3d-models/9mm-pistol-first-person-animations-c26d7f5aa72f4b01a6da4578caa8f07f" target="_blank" rel="noopener">9mm Pistol | First Person Animations</a> by 1Matzh and <a href="https://sketchfab.com/3d-models/m4-fps-weapon-animations-pack-v1-662fc74dda2646cfb48fc610705768ef" target="_blank" rel="noopener">M4 - FPS Weapon Animations Pack (v.1)</a> by BarcodeGames, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, modified (merged into one rig, retargeted and retextured). Character motion: <a href="https://zenodo.org/records/8127870" target="_blank" rel="noopener">100STYLE</a> by Mason, Starke and Komura, CC BY 4.0, modified, and mocap.cs.cmu.edu. Full notices: <a href="/assets/LICENSE.txt" target="_blank">assets/LICENSE.txt</a>.</p><button class="primary">GOT IT <span>↗</span></button></form></dialog>
+    <div id="notice" role="status" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

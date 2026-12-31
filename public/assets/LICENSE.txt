@@ -1,0 +1,114 @@
+THIRD-PARTY ART
+==============
+
+Poly Haven surface maps and HDR lighting
+--------------------------------------
+plastered_wall_02:
+https://polyhaven.com/a/plastered_wall_02
+cobblestone_floor_08:
+https://polyhaven.com/a/cobblestone_floor_08
+wood_planks_grey:
+https://polyhaven.com/a/wood_planks_grey
+white_plaster_rough_01:
+https://polyhaven.com/a/white_plaster_rough_01
+rock_wall_08:
+https://polyhaven.com/a/rock_wall_08
+volcanic_rock_tiles:
+https://polyhaven.com/a/volcanic_rock_tiles
+qwantani_moon_noon_puresky (night.hdr):
+https://polyhaven.com/a/qwantani_moon_noon_puresky
+
+Moon (moon-color.jpg): "CGI Moon Kit", NASA's Scientific Visualization Studio,
+Lunar Reconnaissance Orbiter Camera color map. Public domain.
+https://svs.gsfc.nasa.gov/4720
+
+License: Creative Commons CC0 1.0 Universal.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The files are the original 1K and 2K JPG diffuse, OpenGL normal and roughness
+maps and 1K HDR environment, downloaded from Poly Haven on 2026-12-29.
+They are bundled locally; the game does not request these services at runtime.
+
+Poly Haven photoscanned props and ground surfaces
+------------------------------------------------
+Every model in public/assets/props/ (file name = Poly Haven asset id, e.g.
+https://polyhaven.com/a/covered_car) and the ground surface maps
+monastery_stone_floor (flagstone-*.jpg) and dirty_concrete (dust-*.jpg).
+License: Creative Commons CC0 1.0 Universal (https://polyhaven.com/license).
+Models were downloaded on 2026-12-29 and repacked (WebP textures, quantised,
+some simplified) with art/fetch_props.mjs and glTF-Transform.
+
+Characters (infected and survivors)
+----------------------------------
+Body, morphs, skeleton, clothes, shoes, hair, teeth, eyes and skins:
+MakeHuman / MPFB and the MakeHuman community asset packs "system assets",
+"skins03" (sohh_female_zombie_skin, pore detail) and "shoes01"
+(toigo_ankle_boots_male).
+https://static.makehumancommunity.org/assets/assetpacks.html
+https://github.com/makehumancommunity/mpfb2
+License: Creative Commons CC0 1.0 Universal.
+
+Motion capture, locomotion: "100STYLE Dataset" by Ian Mason, Sebastian Starke
+and Taku Komura. https://zenodo.org/records/8127870
+License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Changes: short sections cut, looped, retargeted and combined with procedural
+arm poses.
+
+Motion capture, falls, survivor runs and jump: the data used in this project was obtained
+from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+Free for use in commercial and non-commercial products.
+
+Decay, wounds, torn cloth, gear and all material maps were made for this project
+(art/build_characters.py, art/character_paint.py), using CC0 Poly Haven fabrics.
+
+First-person viewmodels (arms, weapons and animations)
+----------------------------------------------------
+"9mm Pistol | First Person Animations" by 1Matzh
+https://sketchfab.com/3d-models/9mm-pistol-first-person-animations-c26d7f5aa72f4b01a6da4578caa8f07f
+"M4 - FPS Weapon Animations Pack (v.1)" by BarcodeGames
+https://sketchfab.com/3d-models/m4-fps-weapon-animations-pack-v1-662fc74dda2646cfb48fc610705768ef
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+Changes: both packs merged into one rig (fps-viewmodel.glb). The arms of the
+pistol pack carry both weapons; the M4 hand animation was retargeted to them,
+idle, walk and sprint clips for the rifle were added, the control rig was
+reduced to the deforming bones, and gloves and sleeves were repainted
+(art/build_fps_rig.mjs, art/paint_viewmodel_arms.py). In game they are used as
+the P12 handgun and AR-4 rifle. Neither author endorses this project.
+
+Knife: "Fish Knife", Poly Haven, https://polyhaven.com/a/fish_knife
+License: Creative Commons CC0 1.0 Universal. Blade lengthened; poses and clips
+were made for this project (art/build_fps_rig.mjs).
+
+Weapon sounds (public/assets/audio)
+-----------------------------------
+All sources: Creative Commons CC0 1.0 Universal, downloaded from OpenGameArt on
+2026-12-30, then cut, layered and mastered with art/build_sounds.py.
+Shots and brass (AR-15, Walther PPQ): "The Free Firearm Sound Library"
+https://opengameart.org/content/the-free-firearm-sound-library
+Pistol magazine and slide: "Handgun Reload Sound Effect" by zer0sol
+https://opengameart.org/content/handgun-reload-sound-effect
+Rifle magazine and bolt: "Gun Reload Sounds" by SpringySpringo and
+"Gun reload sound effects" by bmaczero
+https://opengameart.org/content/gun-reload-sounds
+https://opengameart.org/content/gun-reload-sound-effects
+Dry fire and drawing: "Equipment Clicks III" by LFA
+https://opengameart.org/content/equipment-clicks-iii
+Knife: "Fantasy weapons and apparel SFX library" by Jan Schupke (vehicle)
+https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library
+Bullet hits and head burst (hit-body-*, hit-head-*, head-burst):
+"8 wet squish, slurp impacts" and "2 wooden squish splatter sequences" by
+Independent.nu, submitted by qubodup
+https://opengameart.org/content/8-wet-squish-slurp-impacts
+https://opengameart.org/content/2-wooden-squish-splatter-sequences
+Explosion (explosion.flac): "chunky explosion" by Joth and "muffled distant
+explosion" by Nenad Simic, layered with the recordings above
+https://opengameart.org/content/chunky-explosion
+https://opengameart.org/content/muffled-distant-explosion
+
+The explosive vest (src/bomb.js) and the explosion effect (src/explosion.js) are
+generated in code for this project; they use no third-party art.
